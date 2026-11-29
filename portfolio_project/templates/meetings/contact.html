@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Contact / Fix a Meeting - {{ site_profile.full_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h1 class="page-title">Contact / Fix a Meeting</h1>
+    <p class="page-subtitle">Send a message, or pick a day you know I'm free and I'll get back to confirm.</p>
+
+    <div class="contact-grid">
+        <div class="availability-card fade-in-up">
+            <h2 class="section-title">My Availability</h2>
+            <ul class="availability-list">
+                {% for slot in availability %}
+                <li class="availability-row {% if not slot.is_available %}availability-row--off{% endif %}">
+                    <span class="availability-day">{{ slot.get_day_display }}</span>
+                    {% if slot.is_available and slot.start_time and slot.end_time %}
+                        <span class="availability-time">{{ slot.start_time|time:"g:i A" }} &ndash; {{ slot.end_time|time:"g:i A" }}</span>
+                    {% else %}
+                        <span class="availability-time availability-time--off">Not available</span>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+            <p class="availability-note">Times are managed from the admin panel and update here automatically.</p>
+        </div>
+
+        <form method="post" class="contact-form fade-in-up delay-1" novalidate>
+            {% csrf_token %}
+            <div class="form-row">
+                <label for="{{ form.name.id_for_label }}">Name</label>
+                {{ form.name }}
+                {% for error in form.name.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="form-row">
+                <label for="{{ form.email.id_for_label }}">Email</label>
+                {{ form.email }}
+                {% for error in form.email.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="form-row form-row--split">
+                <div>
+                    <label for="{{ form.preferred_day.id_for_label }}">Preferred day</label>
+                    {{ form.preferred_day }}
+                </div>
+                <div>
+                    <label for="{{ form.preferred_time.id_for_label }}">Preferred time</label>
+                    {{ form.preferred_time }}
+                </div>
+            </div>
+            <div class="form-row">
+                <label for="{{ form.message.id_for_label }}">Message</label>
+                {{ form.message }}
+                {% for error in form.message.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

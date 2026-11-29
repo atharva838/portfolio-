@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Projects - {{ site_profile.full_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h1 class="page-title">Projects</h1>
+    <p class="page-subtitle">Everything here is managed from the admin panel &mdash; add or edit a project any time.</p>
+
+    {% if projects %}
+    <div class="project-grid">
+        {% for project in projects %}
+        <article class="project-card tilt-card fade-in-up">
+            {% if project.thumbnail %}
+                <img src="{{ project.thumbnail.url }}" alt="{{ project.name }}" class="project-thumb">
+            {% else %}
+                <div class="project-thumb project-thumb--placeholder">{{ project.name|slice:":1" }}</div>
+            {% endif %}
+            <div class="project-card-body">
+                <h3>{{ project.name }}</h3>
+                <p>{{ project.description }}</p>
+                {% if project.tech_list %}
+                <div class="badge-row badge-row--small">
+                    {% for tech in project.tech_list %}
+                        <span class="badge badge--small">{{ tech }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <a href="{{ project.url }}" target="_blank" rel="noopener" class="project-link">Visit project &rarr;</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No projects yet &mdash; add one from the admin panel.</p>
+    {% endif %}
+</section>
+{% endblock %}

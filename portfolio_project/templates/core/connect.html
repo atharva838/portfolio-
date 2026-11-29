@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Connect - {{ site_profile.full_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h1 class="page-title">Connect With Me</h1>
+    <p class="page-subtitle">Find me around the web, or reach out directly.</p>
+
+    <div class="connect-grid">
+        {% if site_profile.github_url %}
+        <a href="{{ site_profile.github_url }}" target="_blank" rel="noopener" class="connect-card fade-in-up">
+            <span class="connect-icon">&lt;/&gt;</span>
+            <span class="connect-label">GitHub</span>
+            <span class="connect-value">{{ site_profile.github_url }}</span>
+        </a>
+        {% endif %}
+
+        {% if site_profile.linkedin_url %}
+        <a href="{{ site_profile.linkedin_url }}" target="_blank" rel="noopener" class="connect-card fade-in-up delay-1">
+            <span class="connect-icon">in</span>
+            <span class="connect-label">LinkedIn</span>
+            <span class="connect-value">{{ site_profile.linkedin_url }}</span>
+        </a>
+        {% endif %}
+
+        {% if site_profile.email %}
+        <a href="mailto:{{ site_profile.email }}" class="connect-card fade-in-up delay-2">
+            <span class="connect-icon">@</span>
+            <span class="connect-label">Email</span>
+            <span class="connect-value">{{ site_profile.email }}</span>
+        </a>
+        {% endif %}
+
+        {% if site_profile.phone %}
+        <a href="tel:{{ site_profile.phone }}" class="connect-card fade-in-up delay-3">
+            <span class="connect-icon">&#9742;</span>
+            <span class="connect-label">Phone</span>
+            <span class="connect-value">{{ site_profile.phone }}</span>
+        </a>
+        {% endif %}
+
+        {% if site_profile.twitter_url %}
+        <a href="{{ site_profile.twitter_url }}" target="_blank" rel="noopener" class="connect-card fade-in-up delay-4">
+            <span class="connect-icon">X</span>
+            <span class="connect-label">Twitter / X</span>
+            <span class="connect-value">{{ site_profile.twitter_url }}</span>
+        </a>
+        {% endif %}
+    </div>
+
+    <div class="section-footer">
+        <a href="{% url 'meetings:contact' %}" class="btn btn-primary">Prefer a message? Contact / Fix a Meeting &rarr;</a>
+    </div>
+</section>
+{% endblock %}

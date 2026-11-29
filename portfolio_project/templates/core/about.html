@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}About - {{ site_profile.full_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h1 class="page-title">About Me</h1>
+    <div class="about-grid">
+        <div class="about-bio fade-in-up">
+            {% if site_profile.profile_image %}
+                <img src="{{ site_profile.profile_image.url }}" alt="{{ site_profile.full_name }}" class="about-avatar">
+            {% endif %}
+            <p>{{ site_profile.bio|linebreaksbr }}</p>
+            {% if site_profile.resume %}
+                <a href="{{ site_profile.resume.url }}" target="_blank" class="btn btn-primary">Download Resume</a>
+            {% endif %}
+        </div>
+
+        <div class="about-side">
+            {% if skills %}
+            <div class="skills-block fade-in-up delay-1">
+                <h2 class="section-title">Skills</h2>
+                {% for skill in skills %}
+                <div class="skill-row">
+                    <div class="skill-row-label">
+                        <span>{{ skill.name }}</span>
+                        <span>{{ skill.proficiency }}%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="width: {{ skill.proficiency }}%;"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if education %}
+            <div class="education-block fade-in-up delay-2">
+                <h2 class="section-title">Education</h2>
+                <ul class="timeline">
+                    {% for edu in education %}
+                    <li class="timeline-item">
+                        <h3>{{ edu.title }}</h3>
+                        {% if edu.institution %}<p class="timeline-sub">{{ edu.institution }}</p>{% endif %}
+                        <p class="timeline-meta">
+                            {% if edu.score %}{{ edu.score }}{% endif %}
+                            {% if edu.year %} &middot; {{ edu.year }}{% endif %}
+                        </p>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
