@@ -21,7 +21,7 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "True") == "True"
 
 ALLOWED_HOSTS = [
     h.strip()
-    for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "https://atharva-portfolio-omi9.onrender.com").split(",")
+    for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "atharva-portfolio-omi9.onrender.com").split(",")
     if h.strip()
 ]
 # When deploying (e.g. Render, Railway, PythonAnywhere, a VPS) add your
