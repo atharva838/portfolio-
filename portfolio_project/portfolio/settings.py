@@ -20,9 +20,7 @@ SECRET_KEY = os.environ.get(
 DEBUG = os.environ.get("DJANGO_DEBUG", "True") == "True"
 
 ALLOWED_HOSTS = [
-    h.strip()
-    for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "atharva-portfolio-omi9.onrender.com").split(",")
-    if h.strip()
+     "atharva-portfolio-omi9.onrender.com",
 ]
 # When deploying (e.g. Render, Railway, PythonAnywhere, a VPS) add your
 # domain to DJANGO_ALLOWED_HOSTS, e.g.:
