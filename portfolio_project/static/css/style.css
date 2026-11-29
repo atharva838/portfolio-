@@ -65,16 +65,15 @@ img { max-width: 100%; display: block; }
 }
 
 .bg-layer--1 {
-    background-image: url('../images/bg1.jpg'), linear-gradient(135deg, #1b1035, #0b0e17);
-    animation-delay: 0s;
+    background-image: linear-gradient(135deg, #1b1035, #0b0e17);
 }
+
 .bg-layer--2 {
-    background-image: url('../images/bg2.jpg'), linear-gradient(135deg, #0b2a35, #0b0e17);
-    animation-delay: 8s;
+    background-image: linear-gradient(135deg, #0b2a35, #0b0e17);
 }
+
 .bg-layer--3 {
-    background-image: url('../images/bg3.jpg'), linear-gradient(135deg, #301535, #0b0e17);
-    animation-delay: 16s;
+    background-image: linear-gradient(135deg, #301535, #0b0e17);
 }
 
 @keyframes bgRotate {
