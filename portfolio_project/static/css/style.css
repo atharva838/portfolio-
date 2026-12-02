@@ -689,3 +689,23 @@ img { max-width: 100%; display: block; }
         width: 100%;
     }
 }
+.hero-description {
+    max-width: 550px;
+    line-height: 1.8;
+    margin-top: 12px;
+    color: var(--text-muted);
+    font-size: 0.96rem;
+}
+
+.hero-motto {
+    margin-top: 20px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    font-weight: 600;
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
