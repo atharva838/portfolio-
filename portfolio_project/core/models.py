@@ -90,7 +90,7 @@ class EducationEntry(models.Model):
     )
     year = models.CharField(
         max_length=50, blank=True,
-        help_text='e.g. "2023 - Present", "2022"',
+        help_text='e.g. "2026 - Present", "2023-2026"', "2022-2023" ,
     )
     order = models.PositiveSmallIntegerField(
         default=0, help_text="Lower numbers appear first (most recent first)."
