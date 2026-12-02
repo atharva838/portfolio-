@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 {% load static %}
 {% block title %}{{ site_profile.full_name }} - Home{% endblock %}
@@ -6,16 +7,43 @@
 <section class="hero">
     <div class="hero-text fade-in-up">
         <p class="hero-eyebrow">Hi, I'm</p>
+
         <h1 class="hero-name">{{ site_profile.full_name }}</h1>
-        <p class="hero-tagline">{{ site_profile.tagline }}</p>
+
+        <p class="hero-tagline">
+            Django Backend Developer | Aspiring AI/ML Engineer
+        </p>
+
+        <p class="hero-description">
+            I build scalable web applications using Python and Django,
+            with a passion for backend development and problem-solving.
+        </p>
+
+        <p class="hero-description">
+            Currently exploring Artificial Intelligence and Machine Learning
+            to combine intelligent technologies with powerful backend systems.
+        </p>
+
+        <p class="hero-motto">
+            Building Today. Innovating Tomorrow.
+        </p>
+
         <div class="hero-actions">
-            <a href="{% url 'projects:project_list' %}" class="btn btn-primary">View My Projects</a>
-            <a href="{% url 'meetings:contact' %}" class="btn btn-outline">Fix a Meeting</a>
+            <a href="{% url 'projects:project_list' %}" class="btn btn-primary">
+                View My Projects
+            </a>
+
+            <a href="{% url 'meetings:contact' %}" class="btn btn-outline">
+                Fix a Meeting
+            </a>
         </div>
     </div>
+
     {% if site_profile.profile_image %}
     <div class="hero-image-wrap fade-in-up delay-1">
-        <img src="{{ site_profile.profile_image.url }}" alt="{{ site_profile.full_name }}" class="hero-image">
+        <img src="{{ site_profile.profile_image.url }}"
+             alt="{{ site_profile.full_name }}"
+             class="hero-image">
     </div>
     {% endif %}
 </section>
@@ -34,24 +62,40 @@
 {% if featured_projects %}
 <section class="section">
     <h2 class="section-title">Featured Projects</h2>
+
     <div class="project-grid">
         {% for project in featured_projects %}
         <article class="project-card tilt-card">
+
             {% if project.thumbnail %}
-                <img src="{{ project.thumbnail.url }}" alt="{{ project.name }}" class="project-thumb">
+                <img src="{{ project.thumbnail.url }}"
+                     alt="{{ project.name }}"
+                     class="project-thumb">
             {% else %}
-                <div class="project-thumb project-thumb--placeholder">{{ project.name|slice:":1" }}</div>
+                <div class="project-thumb project-thumb--placeholder">
+                    {{ project.name|slice:":1" }}
+                </div>
             {% endif %}
+
             <div class="project-card-body">
                 <h3>{{ project.name }}</h3>
                 <p>{{ project.description|truncatewords:20 }}</p>
-                <a href="{{ project.url }}" target="_blank" rel="noopener" class="project-link">Visit project &rarr;</a>
+
+                <a href="{{ project.url }}"
+                   target="_blank"
+                   rel="noopener"
+                   class="project-link">
+                    Visit project &rarr;
+                </a>
             </div>
         </article>
         {% endfor %}
     </div>
+
     <div class="section-footer">
-        <a href="{% url 'projects:project_list' %}" class="btn btn-outline">See all projects</a>
+        <a href="{% url 'projects:project_list' %}" class="btn btn-outline">
+            See all projects
+        </a>
     </div>
 </section>
 {% endif %}
